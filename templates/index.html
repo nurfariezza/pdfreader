@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF OCR with Accuracy Validation</title>
+</head>
+<body>
+    <h2>Upload PDF for OCR</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <p>PDF File: <input type="file" name="pdf_file" required></p>
+        <p>Ground Truth (optional .txt file): <input type="file" name="gt_file"></p>
+        <button type="submit">Upload & Scan</button>
+    </form>
+
+    {% if ocr_text %}
+        <h3>OCR Result:</h3>
+        <pre>{{ ocr_text }}</pre>
+    {% endif %}
+
+    {% if cer is not none and wer is not none %}
+        <h3>OCR Accuracy:</h3>
+        <p><b>CER (Character Error Rate):</b> {{ "%.2f"|format(cer*100) }}%</p>
+        <p><b>WER (Word Error Rate):</b> {{ "%.2f"|format(wer*100) }}%</p>
+    {% endif %}
+</body>
+</html>
+

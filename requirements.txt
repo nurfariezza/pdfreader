@@ -1,0 +1,4 @@
+Flask
+easyocr
+pdf2image
+Pillow
